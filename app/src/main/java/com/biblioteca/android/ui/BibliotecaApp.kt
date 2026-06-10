@@ -1,37 +1,79 @@
 package com.biblioteca.android.ui
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
-import com.biblioteca.android.R
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.biblioteca.android.domain.model.GamePhase
+import com.biblioteca.android.ui.auth.AuthScreen
+import com.biblioteca.android.ui.game.PhasePlaceholder
+import com.biblioteca.android.ui.game.prologue.PrologueScreen
+import com.biblioteca.android.ui.home.HomeScreen
+import com.biblioteca.android.ui.navigation.PhaseRouter
+import com.biblioteca.android.ui.navigation.Routes
 
-// M0 placeholder root. Milestone M2 replaces this body with the navigation
-// graph (BibliotecaNavHost) keyed on the game's current_phase.
 @Composable
-fun BibliotecaApp() {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(
-            text = stringResource(R.string.app_name),
-            style = MaterialTheme.typography.displaySmall,
-            color = MaterialTheme.colorScheme.primary,
-        )
-        Text(
-            text = stringResource(R.string.app_subtitle),
-            style = MaterialTheme.typography.bodyLarge,
-        )
+fun BibliotecaApp(appViewModel: AppViewModel = hiltViewModel()) {
+    val startup by appViewModel.startup.collectAsStateWithLifecycle()
+
+    when (val state = startup) {
+        Startup.Loading -> LoadingScreen()
+        Startup.NeedsAuth -> AuthScreen()
+        is Startup.Ready -> GameNavHost(resumePhase = state.resumePhase)
+    }
+}
+
+@Composable
+private fun LoadingScreen() {
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        CircularProgressIndicator()
+    }
+}
+
+@Composable
+private fun GameNavHost(resumePhase: GamePhase?) {
+    val navController = rememberNavController()
+    val startDestination = resumePhase?.let { PhaseRouter.routeFor(it) } ?: Routes.HOME
+
+    NavHost(navController = navController, startDestination = startDestination) {
+        composable(Routes.HOME) {
+            HomeScreen(onNavigateToPhase = { navController.navigateToPhase(it) })
+        }
+        composable(Routes.PROLOGUE) {
+            PrologueScreen(onNavigateToPhase = { navController.navigateToPhase(it) })
+        }
+        composable(Routes.CHAPTER) {
+            // Replaced by the real ChapterScreen in M3.
+            PhasePlaceholder(label = "Chapter")
+        }
+        composable(Routes.EPILOGUE) {
+            // Replaced by the real EpilogueScreen in M4.
+            PhasePlaceholder(label = "Epilogue")
+        }
+        composable(Routes.COMPLETED) {
+            // Replaced by the real CompletedScreen in M4.
+            PhasePlaceholder(label = "Completed")
+        }
+    }
+}
+
+/**
+ * Navigates to the screen for [phase], keeping HOME at the root of the back
+ * stack so each phase replaces the previous one (matching the web flow).
+ */
+private fun NavHostController.navigateToPhase(phase: GamePhase) {
+    val route = PhaseRouter.routeFor(phase)
+    navigate(route) {
+        popUpTo(Routes.HOME) { inclusive = false }
+        launchSingleTop = true
     }
 }

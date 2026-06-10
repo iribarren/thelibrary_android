@@ -2,6 +2,8 @@ package com.biblioteca.android.di
 
 import com.biblioteca.android.BuildConfig
 import com.biblioteca.android.data.api.AuthApi
+import com.biblioteca.android.data.api.GameApi
+import com.biblioteca.android.data.api.OracleApi
 import com.biblioteca.android.data.auth.AuthInterceptor
 import com.biblioteca.android.data.auth.AuthStateHolder
 import com.biblioteca.android.data.auth.TokenAuthenticator
@@ -78,4 +80,12 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideAuthApi(retrofit: Retrofit): AuthApi = retrofit.create(AuthApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideGameApi(retrofit: Retrofit): GameApi = retrofit.create(GameApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideOracleApi(retrofit: Retrofit): OracleApi = retrofit.create(OracleApi::class.java)
 }
