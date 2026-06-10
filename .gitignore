@@ -1,9 +1,9 @@
 *.iml
-.gradle
-/local.properties
-/.idea
+.gradle/
+.idea/
 .DS_Store
-/build
+# Gradle build outputs at any level (root and modules like app/)
+build/
 /captures
 .externalNativeBuild
 .cxx
