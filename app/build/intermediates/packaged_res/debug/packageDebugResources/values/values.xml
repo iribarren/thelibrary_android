@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#FF2A1F16</color>
+    <color name="ink_black">#FF14110D</color>
+    <color name="leather_brown">#FF3A2C20</color>
+    <color name="muted_gold">#FFC8A45C</color>
+    <color name="parchment">#FFEDE3CF</color>
+    <string name="advance">Advance</string>
+    <string name="advance_chapter">Advance chapter</string>
+    <string name="app_name">La Biblioteca</string>
+    <string name="app_subtitle">A solo journaling game</string>
+    <string name="attr_body">Body</string>
+    <string name="attr_mind">Mind</string>
+    <string name="attr_social">Social</string>
+    <string name="char_count">%1$d characters</string>
+    <string name="character_description_label">Character description</string>
+    <string name="character_name_label">Character name</string>
+    <string name="completed_badge">Completed</string>
+    <string name="completed_title">Your story is complete</string>
+    <string name="email_label">Email</string>
+    <string name="epoch_label">Epoch</string>
+    <string name="error_email_invalid">Enter a valid email address.</string>
+    <string name="error_network">Could not reach the server. Check that the backend is running.</string>
+    <string name="error_password_mismatch">Passwords do not match.</string>
+    <string name="error_password_short">Password must be at least 8 characters.</string>
+    <string name="genre_label">Genre</string>
+    <string name="go_to_login">Already have an account? Log in</string>
+    <string name="go_to_register">Need an account? Register</string>
+    <string name="home_title">The Library</string>
+    <string name="journal_hint">Write your entry…</string>
+    <string name="journal_history">Journal</string>
+    <string name="journal_save">Save entry</string>
+    <string name="loading">Loading…</string>
+    <string name="login_action">Log in</string>
+    <string name="login_title">Welcome back</string>
+    <string name="logout_action">Log out</string>
+    <string name="my_sessions">My Sessions</string>
+    <string name="new_game">New Game</string>
+    <string name="no_sessions">You have no saved sessions yet.</string>
+    <string name="password_confirm_label">Confirm password</string>
+    <string name="password_label">Password</string>
+    <string name="prologue_title">Prologue</string>
+    <string name="random_setting">Random setting</string>
+    <string name="register_action">Register</string>
+    <string name="register_title">Create your account</string>
+    <string name="resume">Resume</string>
+    <string name="retry">Retry</string>
+    <string name="reveal_book">Discover the book</string>
+    <string name="roll_action">Roll</string>
+    <string name="roll_final">Roll for the final outcome</string>
+    <string name="save">Save</string>
+    <string name="start_adventure">Start adventure</string>
+    <string name="start_new_game">Start a new game</string>
+    <string name="support_title_label">Support title</string>
+    <string name="use_support">Use support bonus</string>
+    <string name="view_summary">View summary</string>
+    <style name="Theme.Biblioteca" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ink_black</item>
+        <item name="android:statusBarColor">@color/ink_black</item>
+        <item name="android:navigationBarColor">@color/ink_black</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
