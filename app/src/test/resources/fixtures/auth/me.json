@@ -1,0 +1,5 @@
+{
+  "id": 1,
+  "email": "player@example.com",
+  "roles": ["ROLE_USER", "ROLE_PLAYER"]
+}
