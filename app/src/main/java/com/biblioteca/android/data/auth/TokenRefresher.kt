@@ -1,6 +1,8 @@
 package com.biblioteca.android.data.auth
 
 import com.biblioteca.android.data.api.dto.AuthResponse
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
