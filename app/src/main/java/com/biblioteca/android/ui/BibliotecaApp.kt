@@ -16,6 +16,7 @@ import androidx.navigation.compose.rememberNavController
 import com.biblioteca.android.domain.model.GamePhase
 import com.biblioteca.android.ui.auth.AuthScreen
 import com.biblioteca.android.ui.game.PhasePlaceholder
+import com.biblioteca.android.ui.game.chapter.ChapterScreen
 import com.biblioteca.android.ui.game.prologue.PrologueScreen
 import com.biblioteca.android.ui.home.HomeScreen
 import com.biblioteca.android.ui.navigation.PhaseRouter
@@ -52,8 +53,7 @@ private fun GameNavHost(resumePhase: GamePhase?) {
             PrologueScreen(onNavigateToPhase = { navController.navigateToPhase(it) })
         }
         composable(Routes.CHAPTER) {
-            // Replaced by the real ChapterScreen in M3.
-            PhasePlaceholder(label = "Chapter")
+            ChapterScreen(onNavigateToPhase = { navController.navigateToPhase(it) })
         }
         composable(Routes.EPILOGUE) {
             // Replaced by the real EpilogueScreen in M4.
