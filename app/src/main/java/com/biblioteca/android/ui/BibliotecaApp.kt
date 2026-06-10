@@ -15,8 +15,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.biblioteca.android.domain.model.GamePhase
 import com.biblioteca.android.ui.auth.AuthScreen
-import com.biblioteca.android.ui.game.PhasePlaceholder
 import com.biblioteca.android.ui.game.chapter.ChapterScreen
+import com.biblioteca.android.ui.game.completed.CompletedScreen
+import com.biblioteca.android.ui.game.epilogue.EpilogueScreen
 import com.biblioteca.android.ui.game.prologue.PrologueScreen
 import com.biblioteca.android.ui.home.HomeScreen
 import com.biblioteca.android.ui.navigation.PhaseRouter
@@ -56,12 +57,17 @@ private fun GameNavHost(resumePhase: GamePhase?) {
             ChapterScreen(onNavigateToPhase = { navController.navigateToPhase(it) })
         }
         composable(Routes.EPILOGUE) {
-            // Replaced by the real EpilogueScreen in M4.
-            PhasePlaceholder(label = "Epilogue")
+            EpilogueScreen(onNavigateToPhase = { navController.navigateToPhase(it) })
         }
         composable(Routes.COMPLETED) {
-            // Replaced by the real CompletedScreen in M4.
-            PhasePlaceholder(label = "Completed")
+            CompletedScreen(
+                onNavigateHome = {
+                    navController.navigate(Routes.HOME) {
+                        popUpTo(navController.graph.id) { inclusive = true }
+                        launchSingleTop = true
+                    }
+                },
+            )
         }
     }
 }
