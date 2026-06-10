@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Library-atmosphere palette: warm browns, muted gold, cream. -->
+<resources>
+    <color name="ink_black">#FF14110D</color>
+    <color name="parchment">#FFEDE3CF</color>
+    <color name="muted_gold">#FFC8A45C</color>
+    <color name="leather_brown">#FF3A2C20</color>
+    <color name="ic_launcher_background">#FF2A1F16</color>
+</resources>

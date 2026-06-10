@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Base XML theme used by the Activity before Compose draws. The real theming
+      lives in ui/theme/Theme.kt (Material 3 dark scheme). This just gives a dark
+      window background so there is no white flash on cold start.
+    -->
+    <style name="Theme.Biblioteca" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ink_black</item>
+        <item name="android:statusBarColor">@color/ink_black</item>
+        <item name="android:navigationBarColor">@color/ink_black</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
